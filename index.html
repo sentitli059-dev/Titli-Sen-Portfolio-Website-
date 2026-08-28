@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Titli Sen — Digital Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080608;
+    color:#fff;
+    font-family:"DM Sans",sans-serif;
+    overflow-x:hidden;
+}
+
+:root{
+    --pink:#ff2f92;
+    --pink-light:#ff91c7;
+    --pink-soft:#ffc4e1;
+    --dark:#080608;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.11);
+    --muted:#aaa0a8;
+}
+
+/* ================= CURSOR ================= */
+
+.cursor{
+    width:18px;
+    height:18px;
+    border:1px solid var(--pink-light);
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width .2s,height .2s;
+}
+
+.cursor-dot{
+    width:4px;
+    height:4px;
+    background:var(--pink);
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    z-index:10000;
+    transform:translate(-50%,-50%);
+}
+
+/* ================= BACKGROUND ================= */
+
+.noise{
+    position:fixed;
+    inset:0;
+    opacity:.035;
+    pointer-events:none;
+    z-index:100;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:var(--pink);
+    filter:blur(170px);
+    opacity:.08;
+    top:-200px;
+    right:-150px;
+    pointer-events:none;
+}
+
+/* ================= NAV ================= */
+
+header{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1100px,92%);
+    z-index:1000;
+}
+
+nav{
+    height:64px;
+    padding:0 20px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:rgba(10,7,10,.72);
+    backdrop-filter:blur(22px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.logo i{
+    color:var(--pink);
+    font-style:normal;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:26px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#cfc7cd;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--pink-light);
+}
+
+.nav-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+    color:#a89da5;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#ff4fa3;
+    box-shadow:0 0 14px #ff4fa3;
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    max-width:1200px;
+    margin:auto;
+    padding:150px 35px 80px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:70px;
+    align-items:center;
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--pink-light);
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:24px;
+}
+
+.eyebrow span{
+    width:35px;
+    height:1px;
+    background:var(--pink);
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(62px,8vw,108px);
+    line-height:.88;
+    letter-spacing:-4px;
+}
+
+.hero h1 em{
+    color:var(--pink);
+    font-weight:600;
+}
+
+.hero-title{
+    margin-top:25px;
+    font-size:20px;
+    color:#ddd4db;
+}
+
+.hero-description{
+    margin-top:18px;
+    color:var(--muted);
+    max-width:590px;
+    line-height:1.9;
+    font-size:15px;
+}
+
+.hero-buttons{
+    margin-top:32px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.button{
+    padding:13px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.button-main{
+    color:#fff;
+    background:var(--pink);
+    box-shadow:0 15px 45px rgba(255,47,146,.18);
+}
+
+.button-outline{
+    color:#fff;
+    border:1px solid var(--line);
+}
+
+.button:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= HERO ART ================= */
+
+.hero-art{
+    height:480px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.orbit{
+    width:360px;
+    height:360px;
+    border:1px solid rgba(255,145,199,.2);
+    border-radius:50%;
+    position:absolute;
+    animation:rotate 20s linear infinite;
+}
+
+.orbit::before{
+    content:"";
+    position:absolute;
+    width:11px;
+    height:11px;
+    background:var(--pink);
+    border-radius:50%;
+    top:-5px;
+    left:50%;
+    box-shadow:0 0 25px var(--pink);
+}
+
+.orbit-two{
+    width:280px;
+    height:280px;
+    animation:rotateReverse 14s linear infinite;
+}
+
+.orbit-two::before{
+    background:var(--pink-light);
+    top:auto;
+    bottom:-5px;
+}
+
+@keyframes rotate{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes rotateReverse{
+    to{transform:rotate(-360deg)}
+}
+
+.center-card{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at 40% 35%,#ff9dca,#d91d77 45%,#220a18 75%);
+    box-shadow:
+        0 0 80px rgba(255,47,146,.18),
+        inset 0 0 35px rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.center-card span{
+    font-family:"Playfair Display",serif;
+    font-size:76px;
+}
+
+.mini-card{
+    position:absolute;
+    padding:12px 15px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.055);
+    backdrop-filter:blur(15px);
+    font-size:11px;
+    color:#e9dbe4;
+}
+
+.mini-1{top:45px;left:0}
+.mini-2{top:110px;right:0}
+.mini-3{bottom:80px;left:20px}
+.mini-4{bottom:35px;right:30px}
+
+/* ================= MARQUEE ================= */
+
+.marquee{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+.marquee-track{
+    display:inline-block;
+    padding:20px 0;
+    animation:marquee 18s linear infinite;
+}
+
+.marquee span{
+    margin:0 30px;
+    color:#8e858c;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.marquee b{
+    color:var(--pink);
+}
+
+@keyframes marquee{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:120px 35px;
+}
+
+.section-label{
+    color:var(--pink-light);
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+.section-heading{
+    margin-top:10px;
+    font-family:"Playfair Display",serif;
+    font-size:52px;
+    line-height:1;
+}
+
+.section-intro{
+    color:var(--muted);
+    max-width:620px;
+    line-height:1.8;
+    margin-top:18px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:20px;
+}
+
+.about-main,
+.academic{
+    border:1px solid var(--line);
+    background:var(--card);
+    border-radius:24px;
+    padding:32px;
+}
+
+.about-main p{
+    color:#b8adb5;
+    line-height:1.9;
+    font-size:15px;
+}
+
+.quote{
+    margin-top:28px;
+    padding:20px;
+    border-left:2px solid var(--pink);
+    color:#eee2e9;
+    font-family:"Playfair Display",serif;
+    font-style:italic;
+}
+
+.academic{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.academic-item{
+    padding:17px;
+    border-radius:13px;
+    background:rgba(255,47,146,.045);
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.academic-item small{
+    display:block;
+    color:#817780;
+    font-size:9px;
+    letter-spacing:2px;
+    margin-bottom:5px;
+}
+
+.academic-item strong{
+    font-size:14px;
+    color:#f1e6ec;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.skill{
+    min-height:220px;
+    padding:27px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.skill:hover{
+    transform:translateY(-8px);
+    border-color:rgba(255,47,146,.45);
+}
+
+.skill-number{
+    color:var(--pink);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.skill h3{
+    margin-top:25px;
+    font-size:21px;
+}
+
+.skill p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.skill::after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:var(--pink);
+    filter:blur(65px);
+    opacity:.08;
+    right:-35px;
+    bottom:-35px;
+}
+
+/* ================= PROJECTS ================= */
+
+.project-list{
+    margin-top:50px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.project{
+    display:grid;
+    grid-template-columns:100px 1fr 180px;
+    align-items:center;
+    gap:25px;
+    padding:27px;
+    border-top:1px solid var(--line);
+    transition:.35s;
+}
+
+.project:last-child{
+    border-bottom:1px solid var(--line);
+}
+
+.project:hover{
+    background:rgba(255,47,146,.045);
+    padding-left:35px;
+}
+
+.project-number{
+    color:#736871;
+    font-size:11px;
+}
+
+.project h3{
+    font-size:19px;
+}
+
+.project p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:6px;
+    line-height:1.6;
+}
+
+.project-tags{
+    text-align:right;
+}
+
+.tag{
+    display:inline-block;
+    padding:6px 9px;
+    margin:2px;
+    border-radius:20px;
+    background:rgba(255,47,146,.08);
+    color:#ff9dca;
+    font-size:9px;
+}
+
+/* ================= LEARNING ================= */
+
+.learning{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.learning-card{
+    padding:27px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--card);
+}
+
+.learning-card h3{
+    color:#f5e8ef;
+    margin-bottom:9px;
+}
+
+.learning-card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    margin-top:45px;
+    padding:70px 25px;
+    border:1px solid rgba(255,79,163,.2);
+    border-radius:30px;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(255,47,146,.16),transparent 50%),
+        var(--card);
+}
+
+.contact-box h2{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+}
+
+.contact-box p{
+    color:var(--muted);
+    margin:15px auto 27px;
+    max-width:560px;
+}
+
+.email{
+    color:#ff9dca;
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,157,202,.35);
+    padding-bottom:4px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:28px;
+    text-align:center;
+    color:#6f666d;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+/* ================= REVEAL ================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .cursor,
+    .cursor-dot{
+        display:none;
+    }
+
+    nav ul{
+        position:absolute;
+        top:70px;
+        left:-120%;
+        width:100%;
+        padding:25px;
+        background:#0d090d;
+        border:1px solid var(--line);
+        border-radius:15px;
+        flex-direction:column;
+        align-items:center;
+        transition:.35s;
+    }
+
+    nav ul.active{
+        left:0;
+    }
+
+    .nav-status{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        padding-top:145px;
+        gap:30px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero-art{
+        height:380px;
+    }
+
+    .orbit{
+        width:290px;
+        height:290px;
+    }
+
+    .orbit-two{
+        width:225px;
+        height:225px;
+    }
+
+    .center-card{
+        width:175px;
+        height:175px;
+    }
+
+    .center-card span{
+        font-size:60px;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .learning{
+        grid-template-columns:1fr;
+    }
+
+    .project{
+        grid-template-columns:45px 1fr;
+    }
+
+    .project-tags{
+        grid-column:2;
+        text-align:left;
+    }
+
+}
+
+@media(max-width:520px){
+
+    .section{
+        padding:90px 20px;
+    }
+
+    .hero{
+        padding-left:20px;
+        padding-right:20px;
+    }
+
+    .hero h1{
+        font-size:62px;
+    }
+
+    .hero-title{
+        font-size:17px;
+    }
+
+    .skills-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-heading{
+        font-size:40px;
+    }
+
+    .contact-box h2{
+        font-size:40px;
+    }
+
+    .mini-1{left:-5px}
+    .mini-2{right:-5px}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+<div class="glow"></div>
+
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+
+<!-- ================= NAV ================= -->
+
+<header>
+<nav>
+
+    <div class="logo">Titli<i>.</i></div>
+
+    <div class="menu" onclick="menuToggle()">☰</div>
+
+    <ul id="nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        LEARNING MODE
+    </div>
+
+</nav>
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<main id="home">
+
+<section class="hero">
+
+    <div class="reveal">
+
+        <div class="eyebrow">
+            <span></span>
+            DIGITAL PORTFOLIO / 2026
+        </div>
+
+        <h1>
+            Titli<br>
+            <em>Sen.</em>
+        </h1>
+
+        <div class="hero-title">
+            Student • Programmer • Creative Learner
+        </div>
+
+        <p class="hero-description">
+            A curious student exploring the intersection of
+            programming, web design and Generative AI.
+            I learn by experimenting, designing and building
+            things from scratch.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#work" class="button button-main">
+                Explore Work ↗
+            </a>
+
+            <a href="#contact" class="button button-outline">
+                Contact Me
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="hero-art reveal">
+
+        <div class="orbit"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="center-card">
+            <span>TS</span>
+        </div>
+
+        <div class="mini-card mini-1">HTML · CSS</div>
+        <div class="mini-card mini-2">GENERATIVE AI</div>
+        <div class="mini-card mini-3">JAVASCRIPT</div>
+        <div class="mini-card mini-4">WEB DESIGN</div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MARQUEE ================= -->
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span><b>✦</b> HTML</span>
+        <span>CSS</span>
+        <span>JAVASCRIPT</span>
+        <span>GENERATIVE AI</span>
+        <span>RESPONSIVE DESIGN</span>
+        <span>CREATIVE LEARNING</span>
+
+        <span><b>✦</b> HTML</span>
+        <span>CSS</span>
+        <span>JAVASCRIPT</span>
+        <span>GENERATIVE AI</span>
+        <span>RESPONSIVE DESIGN</span>
+        <span>CREATIVE LEARNING</span>
+    </div>
+</div>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section reveal" id="about">
+
+    <div class="section-label">01 — INTRODUCTION</div>
+
+    <h2 class="section-heading">
+        More than a<br>student.
+    </h2>
+
+    <p class="section-intro">
+        I am building my skills one experiment at a time,
+        combining what I learn in programming with creative
+        digital design.
+    </p>
+
+
+    <div class="about-grid">
+
+        <div class="about-main">
+
+            <p>
+                Hello! I'm <strong>Titli Sen</strong>, a student of
+                <strong>Surya Sen Mahavidyalaya</strong>, currently
+                pursuing a <strong>DSC Programming Course</strong>.
+            </p>
+
+            <br>
+
+            <p>
+                I am currently in my <strong>3rd Semester</strong>
+                and <strong>2nd Year</strong>. My interests include
+                front-end development, responsive web design,
+                Generative AI and AI-assisted creative workflows.
+            </p>
+
+            <div class="quote">
+                "Learn something. Build something. Improve it."
+            </div>
+
+        </div>
+
+
+        <div class="academic">
+
+            <div class="academic-item">
+                <small>NAME</small>
+                <strong>Titli Sen</strong>
+            </div>
+
+            <div class="academic-item">
+                <small>COLLEGE</small>
+                <strong>Surya Sen Mahavidyalaya</strong>
+            </div>
+
+            <div class="academic-item">
+                <small>PROGRAM</small>
+                <strong>DSC Programming Course</strong>
+            </div>
+
+            <div class="academic-item">
+                <small>YEAR / SEMESTER</small>
+                <strong>2nd Year · 3rd Semester</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section class="section reveal" id="skills">
+
+    <div class="section-label">02 — CAPABILITIES</div>
+
+    <h2 class="section-heading">
+        Things I'm<br>learning.
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <div class="skill-number">01 / HTML</div>
+            <h3>HTML</h3>
+            <p>
+                Structuring clean, semantic pages as a foundation
+                for thoughtful digital experiences.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-number">02 / CSS</div>
+            <h3>CSS</h3>
+            <p>
+                Styling layouts, responsive design, visual systems
+                and basic animations.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-number">03 / JAVASCRIPT</div>
+            <h3>JavaScript</h3>
+            <p>
+                Adding interactivity through menus, forms,
+                events and smooth scroll behaviour.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-number">04 / AI</div>
+            <h3>Generative AI</h3>
+            <p>
+                Exploring AI tools for ideation, layout planning,
+                creative thinking and code drafting.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-number">05 / AI + DESIGN</div>
+            <h3>AI-Assisted Website Design</h3>
+            <p>
+                Using AI as a collaborator to explore, design
+                and refine web interfaces.
+            </p>
+        </div>
+
+        <div class="skill">
+            <div class="skill-number">06 / RESPONSIVE</div>
+            <h3>Responsive Web Design</h3>
+            <p>
+                Making layouts adapt cleanly across mobile,
+                tablet and desktop.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WORK ================= -->
+
+<section class="section reveal" id="work">
+
+    <div class="section-label">03 — SELECTED WORK</div>
+
+    <h2 class="section-heading">
+        Experiments<br>& projects.
+    </h2>
+
+
+    <div class="project-list">
+
+        <div class="project">
+
+            <div class="project-number">01</div>
+
+            <div>
+                <h3>AI-Assisted Website Design Study</h3>
+                <p>
+                    Exploring how Generative AI can help plan
+                    layouts and colour sch
